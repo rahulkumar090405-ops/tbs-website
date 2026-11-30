@@ -10,7 +10,7 @@ export const PLUM_CAKE_PRODUCTS = [
     price: 450,
     description:
       "A traditional Christmas plum cake with a light blend of raisins, candied fruits and nuts.",
-    image: "/images/christmas/classic-fruit-plum-cake.png",
+    image: "/images/christmas/classic-fruit-plum-cake.jpg",
     badge: "Festive Classic",
     isRoyal: false,
     containsAlcohol: false,
@@ -24,7 +24,7 @@ export const PLUM_CAKE_PRODUCTS = [
     price: 500,
     description:
       "A rich chocolate-infused plum cake with a delightful combination of chocolate and festive fruits.",
-    image: "/images/christmas/classic-chocolate-plum-cake.png",
+    image: "/images/christmas/classic-chocolate-plum-cake.jpg",
     badge: "Chocolate Lovers",
     isRoyal: false,
     containsAlcohol: false,
@@ -38,7 +38,7 @@ export const PLUM_CAKE_PRODUCTS = [
     price: 600,
     description:
       "A delicious plum cake featuring fruits and nuts soaked in fresh orange juice, complemented by a generous topping of premium split cashews and almonds.",
-    image: "/images/christmas/nutty-delight-plum-cake.png",
+    image: "/images/christmas/nutty-delight-plum-cake.jpg",
     badge: "Bestseller",
     isRoyal: false,
     containsAlcohol: false,
@@ -52,7 +52,7 @@ export const PLUM_CAKE_PRODUCTS = [
     price: 650,
     description:
       "A rich dark chocolate plum cake featuring fruits and nuts soaked in fresh orange juice, topped with split cashews, black kishmish and cherries.",
-    image: "/images/christmas/chocolate-nutty-delight-plum-cake.png",
+    image: "/images/christmas/chocolate-nutty-delight-plum-cake.jpg",
     badge: "Dark Cocoa & Nuts",
     isRoyal: false,
     containsAlcohol: false,
@@ -66,7 +66,7 @@ export const PLUM_CAKE_PRODUCTS = [
     price: 750,
     description:
       "A special plum cake made with fruits soaked in fresh orange juice for 24 hours, giving it a refreshing citrus flavour.",
-    image: "/images/christmas/orange-soaked-plum-cake.png",
+    image: "/images/christmas/orange-soaked-plum-cake.jpg",
     badge: "24-Hr Citrus Soak",
     isRoyal: false,
     containsAlcohol: false,
@@ -80,7 +80,7 @@ export const PLUM_CAKE_PRODUCTS = [
     price: 900,
     description:
       "Our signature indulgent plum cake, prepared with premium fruits and nuts soaked in fresh orange juice for 24 hours, generously loaded with cashews, almonds, cherries and assorted candied fruits.",
-    image: "/images/christmas/royal-loaded-plum-cake.png",
+    image: "/images/christmas/royal-loaded-plum-cake.jpg",
     badge: "Signature Luxury",
     isRoyal: true,
     containsAlcohol: false,
@@ -97,7 +97,7 @@ export const RUM_CAKE_PRODUCTS = [
     price: 800,
     description:
       "A traditional rich rum cake prepared with fruits and nuts soaked for 2 months in premium dark rum.",
-    image: "/images/christmas/classic-rich-rum-cake.png",
+    image: "/images/christmas/classic-rich-rum-cake.jpg",
     badge: "Aged Rum Infusion",
     isRoyal: false,
     containsAlcohol: true,
@@ -111,7 +111,7 @@ export const RUM_CAKE_PRODUCTS = [
     price: 1100,
     description:
       "An indulgent premium rum cake prepared with fruits and nuts soaked for 2 months in premium dark rum, generously loaded with cashews, almonds, cherries and premium dried fruits.",
-    image: "/images/christmas/royal-loaded-rum-cake.png",
+    image: "/images/christmas/royal-loaded-rum-cake.jpg",
     badge: "Royal Reserve",
     isRoyal: true,
     containsAlcohol: true,

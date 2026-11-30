@@ -17,7 +17,7 @@ export default function FloatingWhatsApp() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  if (!isVisible) return null;
+  if (!isVisible || location.pathname.startsWith('/plum-cake')) return null;
 
   // If on a menu page, hide on mobile devices (show only on tablet/desktop: sm:flex)
   const isMenuPage = location.pathname.startsWith('/menu');

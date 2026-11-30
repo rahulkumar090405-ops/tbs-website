@@ -95,7 +95,7 @@ export default function Navbar() {
   ];
 
   const navLinksAfterMenu = [
-    { name: 'Gallery', href: '/gallery' },
+    { name: 'Plum Cakes', href: '/plum-cake' },
     { name: 'Why tBS', href: '/#why-us' },
     { name: 'Customisation', href: '/custom-cake' },
     { name: 'Reviews', href: '/#reviews' },
@@ -109,11 +109,29 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-xs border-brand-100 py-1.5 sm:py-2'
-            : 'bg-cream-50/90 backdrop-blur-md border-brand-100/60 py-2 sm:py-2.5'
+            ? 'bg-white/95 backdrop-blur-md shadow-xs border-brand-100'
+            : 'bg-cream-50/90 backdrop-blur-md border-brand-100/60'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
+        {/* Top Running Announcement Bar */}
+        <div className="bg-brand-900 text-gold-400 text-[11px] sm:text-xs font-semibold py-1.5 overflow-hidden border-b border-gold-500/25">
+          <div className="animate-marquee flex items-center whitespace-nowrap">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center gap-8 pr-8">
+                <span>✨ Best Cake In Sidharth Vihar</span>
+                <span className="text-brand-300">•</span>
+                <span>⏰ Pre-order at least 4 hours before for same-day delivery</span>
+                <span className="text-brand-300">•</span>
+                <span>🎂 100% Pure Butter &amp; Zero Palm Oil</span>
+                <span className="text-brand-300">•</span>
+                <span>🚚 Free Delivery in Prateek Grand City</span>
+                <span className="text-brand-300">•</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={`max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 ${isScrolled ? 'py-1.5 sm:py-2' : 'py-2 sm:py-2.5'}`}>
           <div className="flex items-center justify-between gap-2 lg:gap-3 xl:gap-5 h-12 sm:h-14">
             
             {/* Header Brand Logo */}
@@ -403,13 +421,13 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                {/* Gallery */}
+                {/* Plum Cakes */}
                 <Link
-                  to="/gallery"
+                  to="/plum-cake"
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-brand-50"
                 >
-                  <span>Gallery</span>
+                  <span>Plum Cakes</span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
                 </Link>
 

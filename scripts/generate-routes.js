@@ -78,6 +78,15 @@ const routes = [
     ogUrl: 'https://www.thebakingspot.com/gallery'
   },
   {
+    path: 'plum-cake',
+    title: 'Christmas Cake Collection | Plum Cakes & Rum Cakes | The Baking Spot',
+    description: 'A Little Christmas, A Lot of Richness. Explore handcrafted Christmas Plum Cakes and Signature Rum Cakes prepared with premium fruits, nuts, and zero palm oil.',
+    canonical: 'https://www.thebakingspot.com/plum-cake',
+    ogTitle: 'Christmas Cake Collection | The Baking Spot',
+    ogDescription: 'Handcrafted Christmas Plum Cakes and indulgent Rum Cakes prepared with premium fruits and nuts.',
+    ogUrl: 'https://www.thebakingspot.com/plum-cake'
+  },
+  {
     path: 'products',
     title: 'The Baking Spot | Complete Bakery Menu',
     description: 'Explore our complete selection of fresh homemade baked treats.',

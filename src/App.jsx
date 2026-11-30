@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import MenuPage from './components/MenuPage';
 import CustomCake from './components/CustomCake';
 import GalleryPage from './pages/GalleryPage';
+import PlumCakePage from './pages/PlumCakePage';
 import SEOHead from './components/SEOHead';
 
 // ScrollToTop on route transition
@@ -28,7 +29,7 @@ export default function App() {
       <Navbar />
 
       {/* Page Content Routing */}
-      <main className="flex-grow">
+      <main className="flex-grow pt-7">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage initialHub="all" />} />
@@ -45,6 +46,7 @@ export default function App() {
               </div>
             }
           />
+          <Route path="/plum-cake" element={<PlumCakePage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           {/* Fallback route */}
           <Route path="*" element={<HomePage />} />

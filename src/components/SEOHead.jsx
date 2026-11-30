@@ -78,6 +78,15 @@ const ROUTE_SEO = {
     ogImage: 'https://www.thebakingspot.com/the-baking-spot-cake-menu-social.jpg',
     ogUrl: 'https://www.thebakingspot.com/custom-cake',
   },
+  '/plum-cake': {
+    title: 'Christmas Cake Collection | Plum Cakes & Rum Cakes | The Baking Spot',
+    description: 'A Little Christmas, A Lot of Richness. Explore handcrafted Christmas Plum Cakes and Signature Rum Cakes prepared with premium fruits, nuts, and zero palm oil.',
+    canonical: 'https://www.thebakingspot.com/plum-cake',
+    ogTitle: 'Christmas Cake Collection | The Baking Spot',
+    ogDescription: 'Handcrafted Christmas Plum Cakes and indulgent Rum Cakes prepared with premium fruits and nuts.',
+    ogImage: 'https://www.thebakingspot.com/images/christmas/royal-loaded-plum-cake.png',
+    ogUrl: 'https://www.thebakingspot.com/plum-cake',
+  },
 };
 
 export default function SEOHead() {

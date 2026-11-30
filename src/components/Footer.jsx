@@ -24,6 +24,9 @@ function InstagramIcon({ className = "w-4 h-4" }) {
 
 export default function Footer() {
   const menuLinks = [
+    { name: 'Christmas Collection', href: '/plum-cake' },
+    { name: 'Plum Cakes', href: '/plum-cake#plum-cakes' },
+    { name: 'Rum Cakes', href: '/plum-cake#rum-cakes' },
     { name: 'All Menus', href: '/menu/all' },
     { name: 'Cakes Menu', href: '/menu/cakes' },
     { name: 'Desserts Menu', href: '/menu/desserts' },

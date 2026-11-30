@@ -13,8 +13,11 @@ import {
   ArrowDown,
   Star,
   ChevronRight,
-  ChevronLeft
+  ChevronLeft,
+  Share2,
+  Truck
 } from 'lucide-react';
+import reviewsData from '../data/googleReviews.json';
 import {
   PLUM_CAKE_PRODUCTS,
   RUM_CAKE_PRODUCTS,
@@ -23,7 +26,14 @@ import {
 import {
   createWhatsAppOrderLink,
   createGeneralWhatsAppLink,
+  createWhatsAppShareLink,
 } from '../utils/whatsapp';
+import {
+  initMetaPixel,
+  trackViewProduct,
+  trackOrderClick,
+  trackShareMenu,
+} from '../utils/analytics';
 
 // Lightweight deterministic snowflake positions for hero background
 const SNOWFLAKES = [
@@ -232,6 +242,7 @@ function ChristmasProductCard({ product, variant = 'plum', index = 0, onInspect 
             href={orderUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackOrderClick(product)}
             className={`w-full inline-flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-98 ${
               isRum
                 ? isRoyal
@@ -254,6 +265,16 @@ export default function PlumCakePage() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [heroSlide, setHeroSlide] = useState(0);
   const location = useLocation();
+
+  const handleInspectProduct = (product) => {
+    setSelectedProduct(product);
+    trackViewProduct(product);
+  };
+
+  // Initialize Meta Pixel if configured via VITE_META_PIXEL_ID
+  useEffect(() => {
+    initMetaPixel();
+  }, []);
 
   // Top 2 highest-priced signature cakes for the hero slider
   const heroTopCakes = useMemo(
@@ -551,24 +572,36 @@ export default function PlumCakePage() {
 
         {/* Quick Section Jump Bar */}
         <div className="bg-white/90 backdrop-blur-xs border-b border-[#E9DEC9] sticky top-[84px] sm:top-[92px] z-30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-center sm:justify-between gap-3 overflow-x-auto">
-            <span className="hidden sm:inline text-xs font-semibold text-[#5A1728]">
-              8 Handcrafted Festive Editions
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 overflow-x-auto">
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-[#173D30] whitespace-nowrap">
+              <Truck className="w-3.5 h-3.5 text-[#5A1728]" />
+              <span>Free Delivery in Prateek Grand City &amp; Siddharth Vihar</span>
             </span>
             <div className="flex items-center gap-2">
               <a
                 href="#plum-cakes"
-                className="px-4 py-1.5 rounded-full bg-[#173D30] text-[#FFF8EF] text-xs font-bold whitespace-nowrap hover:bg-[#102B22] transition-colors"
+                className="px-3.5 sm:px-4 py-1.5 rounded-full bg-[#173D30] text-[#FFF8EF] text-xs font-bold whitespace-nowrap hover:bg-[#102B22] transition-colors"
               >
                 Signature Plum Cakes (6)
               </a>
               <a
                 href="#rum-cakes"
-                className="px-4 py-1.5 rounded-full bg-[#5A1728] text-[#F4D99B] border border-[#C5A15B]/45 text-xs font-bold whitespace-nowrap hover:bg-[#46111F] transition-colors"
+                className="px-3.5 sm:px-4 py-1.5 rounded-full bg-[#5A1728] text-[#F4D99B] border border-[#C5A15B]/45 text-xs font-bold whitespace-nowrap hover:bg-[#46111F] transition-colors"
               >
                 Signature Rum Cakes (2)
               </a>
             </div>
+            <a
+              href={createWhatsAppShareLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackShareMenu}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF8EF] border border-[#C5A15B]/60 text-[#5A1728] text-xs font-bold whitespace-nowrap hover:bg-[#5A1728] hover:text-[#FFF8EF] transition-colors flex-shrink-0"
+              title="Share Christmas Menu on WhatsApp"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Share Menu</span>
+            </a>
           </div>
         </div>
 
@@ -605,7 +638,7 @@ export default function PlumCakePage() {
                   product={product}
                   variant="plum"
                   index={index}
-                  onInspect={setSelectedProduct}
+                  onInspect={handleInspectProduct}
                 />
               ))}
             </div>
@@ -655,7 +688,7 @@ export default function PlumCakePage() {
                   product={product}
                   variant="rum"
                   index={index}
-                  onInspect={setSelectedProduct}
+                  onInspect={handleInspectProduct}
                 />
               ))}
             </div>
@@ -663,7 +696,73 @@ export default function PlumCakePage() {
         </section>
 
         {/* ============================================================ */}
-        {/* 4. CHRISTMAS GIFTING / CLOSING BANNER                        */}
+        {/* 4. VERIFIED GOOGLE REVIEWS TRUST SECTION                     */}
+        {/* ============================================================ */}
+        <section className="py-12 sm:py-16 bg-[#FFF8EF] border-b border-[#E9DEC9]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#C5A15B]/50 text-[#5A1728] text-[11px] font-bold uppercase tracking-wider mb-2">
+                  <Star className="w-3.5 h-3.5 text-[#C5A15B] fill-[#C5A15B]" />
+                  <span>
+                    {reviewsData.overallRating || 4.9}★ Google Rating ({reviewsData.totalReviews || 32}+ Verified Reviews)
+                  </span>
+                </div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#173D30]">
+                  Loved by Families in Siddharth Vihar
+                </h2>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173D30]">
+                <Truck className="w-4 h-4 text-[#5A1728]" />
+                Free Doorstep Delivery in Prateek Grand City
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+              {(reviewsData.reviews || []).slice(0, 3).map((review) => (
+                <div
+                  key={review.name}
+                  className="bg-white rounded-2xl border border-[#E9DEC9] p-5 shadow-xs flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-0.5">
+                      {Array.from({ length: review.rating || 5 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-3.5 h-3.5 text-[#C5A15B] fill-[#C5A15B]"
+                        />
+                      ))}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#5B4E4A] leading-relaxed line-clamp-4">
+                      "{review.text}"
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#F0E6D6]">
+                    {review.localPhoto && (
+                      <img
+                        src={review.localPhoto}
+                        alt={review.name}
+                        loading="lazy"
+                        className="w-8 h-8 rounded-full object-cover border border-[#C5A15B]/50"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-[#1F171A] truncate">
+                        {review.name}
+                      </p>
+                      <p className="text-[10px] text-[#7A6D68]">
+                        Verified Google Review • {review.relative_time}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 5. CHRISTMAS GIFTING / CLOSING BANNER                        */}
         {/* ============================================================ */}
         <section className="py-14 sm:py-20 bg-[#FFF8EF]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -684,7 +783,7 @@ export default function PlumCakePage() {
               <div className="relative z-10 max-w-2xl mx-auto space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#C5A15B]/50 text-[#F4D99B] text-[11px] font-bold uppercase tracking-widest">
                   <Gift className="w-3.5 h-3.5" />
-                  <span>Festive Gifting & Celebrations</span>
+                  <span>Festive &amp; Corporate Gifting</span>
                 </div>
 
                 <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
@@ -692,17 +791,28 @@ export default function PlumCakePage() {
                 </h2>
 
                 <p className="text-sm sm:text-base text-[#F5EDE2]/90 leading-relaxed">
-                  Handcrafted festive cakes, rich ingredients and unforgettable Christmas flavours. Make your celebrations special with The Baking Spot.
+                  Handcrafted festive cakes, rich ingredients and unforgettable Christmas flavours. Make your celebrations special with The Baking Spot. Ordering 5+ cakes for family or office gifting? Message us for custom festive hampers!
                 </p>
 
-                <div className="pt-2">
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <a
                     href={createGeneralWhatsAppLink()}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackOrderClick({ name: 'Christmas Cake Enquiry', price: 0 })}
                     className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#C5A15B] to-[#D9B978] hover:from-[#D4B06A] hover:to-[#E4C78A] text-[#2B0C14] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all active:scale-98"
                   >
                     <span>Order Your Christmas Cake</span>
+                  </a>
+                  <a
+                    href={createWhatsAppShareLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={trackShareMenu}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-[#FFF8EF] border border-[#C5A15B]/55 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-xs transition-all active:scale-98"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span>Share With Family</span>
                   </a>
                 </div>
               </div>
@@ -795,6 +905,7 @@ export default function PlumCakePage() {
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackOrderClick(selectedProduct)}
                     className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#5A1728] hover:bg-[#46111F] text-[#FFF8EF] text-xs font-bold uppercase tracking-wider shadow-xs transition-all"
                   >
                     Order Now

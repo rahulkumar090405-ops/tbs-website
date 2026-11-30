@@ -84,6 +84,7 @@ const routes = [
     canonical: 'https://www.thebakingspot.com/plum-cake',
     ogTitle: 'Christmas Cake Collection | The Baking Spot',
     ogDescription: 'Handcrafted Christmas Plum Cakes and indulgent Rum Cakes prepared with premium fruits and nuts.',
+    ogImage: 'https://www.thebakingspot.com/plum-cake-page-seo-image.jpg',
     ogUrl: 'https://www.thebakingspot.com/plum-cake'
   },
   {
@@ -126,6 +127,16 @@ function customizeHtml(html, route) {
   if (route.ogUrl) {
     custom = custom.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${route.ogUrl}" />`);
     custom = custom.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:url" content="${route.ogUrl}" />`);
+  }
+
+  if (route.ogImage) {
+    custom = custom.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${route.ogImage}" />`);
+    custom = custom.replace(/<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:secure_url" content="${route.ogImage}" />`);
+    custom = custom.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${route.ogImage}" />`);
+    if (route.ogTitle) {
+      custom = custom.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:alt" content="${route.ogTitle}" />`);
+      custom = custom.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image:alt" content="${route.ogTitle}" />`);
+    }
   }
 
   return custom;

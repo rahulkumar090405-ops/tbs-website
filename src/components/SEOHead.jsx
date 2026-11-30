@@ -84,7 +84,7 @@ const ROUTE_SEO = {
     canonical: 'https://www.thebakingspot.com/plum-cake',
     ogTitle: 'Christmas Cake Collection | The Baking Spot',
     ogDescription: 'Handcrafted Christmas Plum Cakes and indulgent Rum Cakes prepared with premium fruits and nuts.',
-    ogImage: 'https://www.thebakingspot.com/images/christmas/royal-loaded-plum-cake.jpg',
+    ogImage: 'https://www.thebakingspot.com/plum-cake-page-seo-image.jpg',
     ogUrl: 'https://www.thebakingspot.com/plum-cake',
   },
 };

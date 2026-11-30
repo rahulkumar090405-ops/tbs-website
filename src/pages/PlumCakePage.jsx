@@ -206,7 +206,7 @@ function ChristmasProductCard({ product, variant = 'plum', index = 0, onInspect 
                   isRum ? 'text-[#F4D99B]' : 'text-[#173D30]'
                 }`}
               >
-                ₹{product.price}
+                ₹{product.price.toLocaleString('en-IN')}
               </span>
               <span
                 className={`ml-1.5 text-[9px] sm:text-[11px] ${
@@ -406,8 +406,8 @@ export default function PlumCakePage() {
                   </span>
                 </h1>
 
-                <p className="text-xs sm:text-lg text-[#F5EDE2]/90 max-w-xl leading-snug sm:leading-relaxed">
-                  Celebrate the festive season with handcrafted plum cakes and indulgent rum cakes, prepared with premium fruits, nuts and festive flavours.
+                <p className="text-xs sm:text-base lg:text-lg text-[#F5EDE2]/90 max-w-xl leading-snug sm:leading-relaxed">
+                  Bring home the taste of Christmas! 🎄 Our handcrafted plum cakes and rich rum cakes are baked fresh in small batches, packed with soaked dry fruits, crunchy nuts and warm festive spices. Moist, rich and full of flavour in every slice. Perfect for family celebrations, gifting and late-night cravings. Order now while stocks last!
                 </p>
 
                 {/* Hero CTA Buttons */}
@@ -430,19 +430,31 @@ export default function PlumCakePage() {
                   </a>
                 </div>
 
-                {/* Craft Highlights */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2.5 pt-1 sm:pt-2 text-[10px] sm:text-xs text-[#F5EDE2]/90">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/20 border border-white/15">
-                    <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A15B]" />
-                    Pre-order 4 Hours Before
+                {/* Craft Highlights (Equal-size grid) */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 pt-1 sm:pt-2 text-[10px] sm:text-xs text-[#F5EDE2]/90">
+                  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/15 text-center leading-tight">
+                    <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 flex-shrink-0" />
+                    <span>100% Preservative Free</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/20 border border-white/15">
-                    <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
-                    100% Zero Palm Oil
+                  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/15 text-center leading-tight">
+                    <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A15B] flex-shrink-0" />
+                    <span>Premium Quality</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/20 border border-white/15">
-                    <Gift className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A15B]" />
-                    Festive Gifting Ready
+                  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/15 text-center leading-tight">
+                    <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A15B] flex-shrink-0" />
+                    <span>Freshly Baked After Order</span>
+                  </span>
+                  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/15 text-center leading-tight">
+                    <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A15B] flex-shrink-0" />
+                    <span>Pre-order 4 Hours Before</span>
+                  </span>
+                  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/15 text-center leading-tight">
+                    <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 flex-shrink-0" />
+                    <span>100% Zero Palm Oil</span>
+                  </span>
+                  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/15 text-center leading-tight">
+                    <Gift className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A15B] flex-shrink-0" />
+                    <span>Festive Gifting Ready</span>
                   </span>
                 </div>
               </motion.div>
@@ -488,7 +500,7 @@ export default function PlumCakePage() {
                                 {cake.name}
                               </p>
                               <span className="text-sm sm:text-lg font-bold text-[#F4D99B] flex-shrink-0">
-                                ₹{cake.price}
+                                ₹{cake.price.toLocaleString('en-IN')}
                               </span>
                             </div>
                           </div>
@@ -767,7 +779,7 @@ export default function PlumCakePage() {
                 <div className="flex items-center justify-between pt-3 border-t border-[#E9DEC9]">
                   <div>
                     <span className="text-2xl font-bold text-[#173D30]">
-                      ₹{selectedProduct.price}
+                      ₹{selectedProduct.price.toLocaleString('en-IN')}
                     </span>
                     <span className="ml-1.5 text-xs text-[#7A6D68]">INR</span>
                   </div>

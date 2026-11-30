@@ -77,7 +77,7 @@ export const PLUM_CAKE_PRODUCTS = [
     name: "Royal Loaded Plum Cake",
     collection: "plum",
     category: "Signature Plum Cakes",
-    price: 950,
+    price: 900,
     description:
       "Our signature indulgent plum cake, prepared with premium fruits and nuts soaked in fresh orange juice for 24 hours, generously loaded with cashews, almonds, cherries and assorted candied fruits.",
     image: "/images/christmas/royal-loaded-plum-cake.png",
@@ -108,7 +108,7 @@ export const RUM_CAKE_PRODUCTS = [
     name: "Royal Loaded Rum Cake",
     collection: "rum",
     category: "Signature Rum Cakes",
-    price: 1000,
+    price: 1100,
     description:
       "An indulgent premium rum cake prepared with fruits and nuts soaked for 2 months in premium dark rum, generously loaded with cashews, almonds, cherries and premium dried fruits.",
     image: "/images/christmas/royal-loaded-rum-cake.png",

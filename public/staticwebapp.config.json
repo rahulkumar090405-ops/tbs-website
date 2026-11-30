@@ -1,4 +1,15 @@
 {
+  "routes": [
+    { "route": "/plum-cake", "rewrite": "/plum-cake/index.html" },
+    { "route": "/menu/cakes", "rewrite": "/menu/cakes/index.html" },
+    { "route": "/menu/all", "rewrite": "/menu/all/index.html" },
+    { "route": "/menu/desserts", "rewrite": "/menu/desserts/index.html" },
+    { "route": "/menu/snacks", "rewrite": "/menu/snacks/index.html" },
+    { "route": "/menu", "rewrite": "/menu/index.html" },
+    { "route": "/custom-cake", "rewrite": "/custom-cake/index.html" },
+    { "route": "/gallery", "rewrite": "/gallery/index.html" },
+    { "route": "/products", "rewrite": "/products/index.html" }
+  ],
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": ["/images/*", "/assets/*", "*.{png,jpg,jpeg,gif,webp,svg,ico,txt,xml,json}"]

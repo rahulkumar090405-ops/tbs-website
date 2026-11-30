@@ -6,5 +6,32 @@ services:
     staticPublishPath: ./dist
     routes:
       - type: rewrite
+        source: /plum-cake
+        destination: /plum-cake/index.html
+      - type: rewrite
+        source: /menu/cakes
+        destination: /menu/cakes/index.html
+      - type: rewrite
+        source: /menu/all
+        destination: /menu/all/index.html
+      - type: rewrite
+        source: /menu/desserts
+        destination: /menu/desserts/index.html
+      - type: rewrite
+        source: /menu/snacks
+        destination: /menu/snacks/index.html
+      - type: rewrite
+        source: /menu
+        destination: /menu/index.html
+      - type: rewrite
+        source: /custom-cake
+        destination: /custom-cake/index.html
+      - type: rewrite
+        source: /gallery
+        destination: /gallery/index.html
+      - type: rewrite
+        source: /products
+        destination: /products/index.html
+      - type: rewrite
         source: /*
         destination: /index.html

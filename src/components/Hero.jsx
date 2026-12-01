@@ -76,27 +76,27 @@ export default function Hero() {
             </div>
 
             {/* Main Hero Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold text-charcoal-900 tracking-tight leading-[1.12] mb-6">
-              Where every slice <br className="hidden sm:inline" />
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold text-charcoal-900 tracking-tight leading-[1.15] mb-6">
+              Homemade Cakes, Premium Desserts &amp;{' '}
               <span className="relative inline-block text-brand-700 italic font-cormorant font-semibold">
-                tells a story
+                Freshly Baked Goodness
                 <span className="absolute -bottom-1 left-0 right-0 h-1 bg-brand-300/60 rounded-full" />
               </span>
             </h1>
 
             {/* Short Description */}
-            <p className="text-base sm:text-lg md:text-xl text-charcoal-600 max-w-xl mb-8 leading-relaxed font-light">
-              Premium homemade cakes crafted with quality ingredients, real care, and unforgettable flavours. Baked fresh to order without shortcuts.
+            <p className="text-base sm:text-lg text-charcoal-600 max-w-xl mb-8 leading-relaxed font-light">
+              Discover delicious homemade cakes, premium desserts, cookies, muffins and freshly baked treats at The Baking Spot. We believe in quality ingredients, careful preparation and baking with love. Explore our collection and order your favourites online across Noida &amp; Ghaziabad.
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-10">
               <Link
-                to="/products"
+                to="/menu/cakes"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm tracking-wide transition-all shadow-lg shadow-brand-700/25 hover:shadow-brand-700/35 hover:-translate-y-0.5 active:translate-y-0"
               >
                 <Cake className="w-4 h-4" />
-                <span>Explore All Cakes</span>
+                <span>Explore Cakes Menu</span>
               </Link>
 
               <a
@@ -137,7 +137,7 @@ export default function Hero() {
               <img
                 key={activeCake.id}
                 src={activeCake.image}
-                alt={activeCake.title}
+                alt={`${activeCake.title} – ${activeCake.subtitle} by The Baking Spot`}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 loading="eager"
               />

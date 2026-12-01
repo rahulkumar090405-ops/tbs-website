@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Cake,
   PieChart,
@@ -116,6 +117,14 @@ export default function MenuPage({ initialHub = "all" }) {
     return displayedCategories.reduce((acc, cat) => acc + cat.products.length, 0);
   }, [displayedCategories]);
 
+  const hubH1Map = {
+    all: { main: 'Complete Bakery', highlight: 'Menu' },
+    cakes: { main: 'Homemade', highlight: 'Cakes' },
+    desserts: { main: 'Premium', highlight: 'Desserts' },
+    snacks: { main: 'Freshly Baked', highlight: 'Snacks' },
+  };
+  const currentH1 = hubH1Map[selectedHub] || hubH1Map.all;
+
   return (
     <div className="pt-16 sm:pt-20 pb-20 bg-[#FDFBF7] min-h-screen text-charcoal-900 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -129,7 +138,7 @@ export default function MenuPage({ initialHub = "all" }) {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-charcoal-900">
-                Our <span className="text-brand-800">Menu</span>
+                {currentH1.main} <span className="text-brand-800">{currentH1.highlight}</span>
               </h1>
               <div className="hidden sm:flex flex-col gap-1 -mt-4 text-brand-600">
                 <span className="w-4 h-0.5 bg-brand-700 rounded-full rotate-12" />
@@ -139,8 +148,17 @@ export default function MenuPage({ initialHub = "all" }) {
             </div>
 
             <p className="text-xs sm:text-sm text-charcoal-500 font-medium tracking-wide mt-2">
-              Freshly Baked <span className="mx-1.5 text-brand-300">•</span> Premium Ingredients <span className="mx-1.5 text-brand-300">•</span> Made With Love
+              Freshly Baked <span className="mx-1.5 text-brand-300">•</span> Noida &amp; Ghaziabad Delivery <span className="mx-1.5 text-brand-300">•</span> Made With Love
             </p>
+            <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-semibold text-brand-800">
+              <Link to="/plum-cake" className="hover:underline">
+                Explore Plum &amp; Rum Cakes →
+              </Link>
+              <span className="text-brand-200">•</span>
+              <Link to="/custom-cake" className="hover:underline">
+                Customise a Celebration Cake →
+              </Link>
+            </div>
           </div>
 
           {/* Right: 4 Feature Highlights (Hidden on mobile) */}

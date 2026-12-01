@@ -142,13 +142,14 @@ function customizeHtml(html, route) {
   return custom;
 }
 
-// Generate physical index.html for each route
+// Generate physical index.html (and <route>.html) for each route
 routes.forEach((route) => {
   const targetDir = path.join(distDir, route.path);
   fs.mkdirSync(targetDir, { recursive: true });
   const customizedHtml = customizeHtml(baseHtml, route);
   fs.writeFileSync(path.join(targetDir, 'index.html'), customizedHtml, 'utf8');
-  console.log(`✓ Generated static route: /${route.path}/index.html`);
+  fs.writeFileSync(path.join(distDir, `${route.path}.html`), customizedHtml, 'utf8');
+  console.log(`✓ Generated static route: /${route.path}/index.html and /${route.path}.html`);
 });
 
 // Also create dist/404.html

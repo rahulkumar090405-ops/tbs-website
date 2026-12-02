@@ -37,7 +37,7 @@ export const PLUM_CAKE_PRODUCTS = [
     category: "Signature Plum Cakes",
     price: 600,
     description:
-      "A delicious plum cake featuring fruits and nuts soaked in fresh orange juice, complemented by a generous topping of premium split cashews and almonds.",
+      "A delicious plum cake featuring fruits and nuts prepared in fresh orange juice, complemented by a generous topping of premium split cashews and almonds.",
     image: "/images/christmas/nutty-delight-plum-cake.jpg",
     badge: "Bestseller",
     isRoyal: false,
@@ -51,7 +51,7 @@ export const PLUM_CAKE_PRODUCTS = [
     category: "Signature Plum Cakes",
     price: 650,
     description:
-      "A rich dark chocolate plum cake featuring fruits and nuts soaked in fresh orange juice, topped with split cashews, black kishmish and cherries.",
+      "A rich dark chocolate plum cake featuring fruits and nuts prepared in fresh orange juice, topped with split cashews, black kishmish and cherries.",
     image: "/images/christmas/chocolate-nutty-delight-plum-cake.jpg",
     badge: "Dark Cocoa & Nuts",
     isRoyal: false,
@@ -68,9 +68,10 @@ export const PLUM_CAKE_PRODUCTS = [
       "A special plum cake made with fruits soaked in fresh orange juice for 24 hours, giving it a refreshing citrus flavour.",
     image: "/images/christmas/orange-soaked-plum-cake.jpg",
     badge: "24-Hr Citrus Soak",
+    preOrderNote: "Pre-order 1 day before",
     isRoyal: false,
     containsAlcohol: false,
-    tags: ["Fresh Orange Juice", "Non-Alcoholic"],
+    tags: ["Fresh Orange Juice", "Non-Alcoholic", "Pre-order 1 day before"],
   },
   {
     id: "royal-loaded-plum-cake",
@@ -82,9 +83,10 @@ export const PLUM_CAKE_PRODUCTS = [
       "Our signature indulgent plum cake, prepared with premium fruits and nuts soaked in fresh orange juice for 24 hours, generously loaded with cashews, almonds, cherries and assorted candied fruits.",
     image: "/images/christmas/royal-loaded-plum-cake.jpg",
     badge: "Signature Luxury",
+    preOrderNote: "Pre-order 1 day before",
     isRoyal: true,
     containsAlcohol: false,
-    tags: ["Chef's Crown", "Luxury Gifting"],
+    tags: ["Chef's Crown", "Luxury Gifting", "Pre-order 1 day before"],
   },
 ];
 
@@ -94,9 +96,9 @@ export const RUM_CAKE_PRODUCTS = [
     name: "Classic Rich Rum Cake",
     collection: "rum",
     category: "Signature Rum Cakes",
-    price: 800,
+    price: 850,
     description:
-      "A traditional rich rum cake prepared with fruits and nuts soaked for 2 months in premium dark rum.",
+      "A traditional rich rum cake crafted with premium dried fruits and nuts, slowly soaked for 2 months in premium dark rum to develop a deep, rich and aromatic flavour.",
     image: "/images/christmas/classic-rich-rum-cake.jpg",
     badge: "Aged Rum Infusion",
     isRoyal: false,
@@ -110,7 +112,7 @@ export const RUM_CAKE_PRODUCTS = [
     category: "Signature Rum Cakes",
     price: 1100,
     description:
-      "An indulgent premium rum cake prepared with fruits and nuts soaked for 2 months in premium dark rum, generously loaded with cashews, almonds, cherries and premium dried fruits.",
+      "An indulgent luxury rum cake crafted with premium dried fruits and nuts, aged for 6 months in premium dark rum for an exceptionally deep, rich and smooth flavour. Generously loaded with cashews, almonds, cherries and premium dried fruits in every bite.",
     image: "/images/christmas/royal-loaded-rum-cake.jpg",
     badge: "Royal Reserve",
     isRoyal: true,

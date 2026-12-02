@@ -201,6 +201,13 @@ function ChristmasProductCard({ product, variant = 'plum', index = 0, onInspect 
           >
             {product.description}
           </p>
+
+          {product.preOrderNote && (
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#5A1728]/8 border border-[#5A1728]/25 text-[#5A1728] text-[10px] sm:text-xs font-semibold">
+              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#5A1728] flex-shrink-0" />
+              <span>{product.preOrderNote}</span>
+            </div>
+          )}
         </div>
 
         {/* Footer: Price + CTA */}
@@ -872,6 +879,13 @@ export default function PlumCakePage() {
                 <p className="text-sm text-[#5B4E4A] leading-relaxed">
                   {selectedProduct.description}
                 </p>
+
+                {selectedProduct.preOrderNote && (
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#5A1728]/10 border border-[#5A1728]/30 text-[#5A1728] text-xs font-bold">
+                    <Clock className="w-3.5 h-3.5 text-[#5A1728] flex-shrink-0" />
+                    <span>{selectedProduct.preOrderNote}</span>
+                  </div>
+                )}
 
                 {selectedProduct.tags?.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
